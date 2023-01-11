@@ -36,12 +36,14 @@ $schema: Dialog
         - 使用 **ORDER BY** 子句，我们首先需要使用 SELECT 运算符检索数据，再对检索的结果进行排序。
         - "**ORDER BY** 子句后面跟列名，输出按列名排序的结果。"
         - 我们来看一个例子（直接运行即可）。
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id，并排序
           SELECT id FROM country ORDER BY id;
-        代码文件名: 对序号排序
-        案例: 单列排序
+        默认选中表名: country 
 
 
     - 发言:
@@ -63,11 +65,13 @@ $schema: Dialog
               提示1：使用 **ORDER BY** 语句
               
               参考：SELECT capital FROM country ORDER BY capital;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 capital，并排序
-        代码文件名: 任务1：对首都排序
-        案例: 单列排序
+        默认选中表名: country 
     - 发言:
         谁: 吴枫  
         说: 
@@ -83,11 +87,13 @@ $schema: Dialog
               提示1：使用 **ORDER BY** 语句
               
               参考：SELECT population FROM country ORDER BY population;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 population，并排序
-        代码文件名: 任务2：对人口排序
-        案例: 单列排序
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -104,14 +110,16 @@ $schema: Dialog
         - 除了单列排序，一些时候，我们也需要按多个列进行排序。
         - 还是先来看个小🌰（直接运行即可）
 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 ID,population,capital，并对 population,capital 排序
           SELECT ID,population,capital 
           FROM country 
           ORDER BY population,capital;
-        代码文件名: 对人口和首都排序
-        案例: 多列排序
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -137,11 +145,13 @@ $schema: Dialog
               提示2：多列排序每个列需要使用**英文逗号**隔开。
 
               参考：SELECT region,capital FROM country ORDER BY region,capital;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 region,capital，并对 region,capital 排序
-        代码文件名: 任务1：对地区和首都排序
-        案例: 多列排序
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -159,11 +169,13 @@ $schema: Dialog
               提示2：多列排序每个列需要使用**英文逗号**隔开。
 
               参考：SELECT continent,region,population,capital FROM country ORDER BY continent,population;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 continent,region,population,capital，并对 continent,population 排序
-        代码文件名: 任务2：对大陆和人口排序
-        案例: 多列排序
+        默认选中表名: country 
 
 
     - 发言:
@@ -192,14 +204,16 @@ $schema: Dialog
         - 不过也不用担心，用的多了，自然也就不成问题了。
         - 先来看个例子吧。（直接运行即可）
 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id，并降序排序
           SELECT id 
           FROM country 
           ORDER BY id DESC;
-        代码文件名: 单列降序
-        案例: 指定排序方向
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -216,12 +230,14 @@ $schema: Dialog
         - 如果是对多个列同时降序排序，这个要怎么操作呢？
         - "**给多个列排序时，分别给每个需要降序的列后都加上 DESC**。"
         - 举个例子来看看（直接运行即可）。
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id,name,region，并对 region,id 降序排序，对 name 升序排序
           SELECT id,name,region FROM country ORDER BY region DESC,id DESC;
-        代码文件名: 多列降序
-        案例: 指定排序方向
+        默认选中表名: country 
 
     - 发言:
         谁: 吴枫  
@@ -274,11 +290,13 @@ $schema: Dialog
               SELECT name,continent,region,population,capital 
               FROM country
               ORDER BY continent DESC,population ASC;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,continent,region,population,capital，并对 continent 降序排序，对 population 升序排序
-        代码文件名: 多列降序小练习
-        案例: 指定排序方向
+        默认选中表名: country 
 
     - 撒花: 
     - 发言:
@@ -312,11 +330,13 @@ $schema: Dialog
               提示2：使用 **DESC** 关键字。
 
               参考：SELECT name,region,capital FROM country ORDER BY region DESC,capital DESC;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name,region,capital，并依次对 region,capital 按降序排序
-        代码文件名: 挑战1
-        案例: 练习挑战
+        默认选中表名: country 
 
     # 挑战2
     - 发言:
@@ -334,11 +354,13 @@ $schema: Dialog
               提示2：使用 **DESC** 关键字。
 
               参考：SELECT capital FROM country ORDER BY capital DESC;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 capital，并降序排序
-        代码文件名: 挑战2
-        案例: 练习挑战
+        默认选中表名: country 
 
     # 挑战3
     - 发言:
@@ -355,11 +377,13 @@ $schema: Dialog
               提示1：使用 **ORDER BY** 子句。
               
               参考：SELECT name FROM country ORDER BY name; # 也可在 name 后加上 ASC 
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 name，并升序排序
-        代码文件名: 挑战3
-        案例: 练习挑战
+        默认选中表名: country 
 
     # 挑战4
     - 发言:
@@ -376,11 +400,13 @@ $schema: Dialog
               提示1：无需排序。
               
               参考：SELECT id,name,population FROM country;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id,name,population
-        代码文件名: 挑战4
-        案例: 练习挑战
+        默认选中表名: country 
 
 
     # 挑战5
@@ -402,11 +428,13 @@ $schema: Dialog
               提示4：使用 **DESC** 关键字。
               
               参考：SELECT id,name,population,region FROM country ORDER BY region DESC,population;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索 id,name,population,region，并依次对 region 降序排序，对 population 升序排序
-        代码文件名: 挑战5
-        案例: 练习挑战
+        默认选中表名: country 
 
 
     # 挑战6
@@ -425,11 +453,13 @@ $schema: Dialog
               提示2：使用 **ORDER BY** 子句。
               
               参考：SELECT DISTINCT continent FROM country ORDER BY continent;
-    - 沙盒:
-        代码:  |
+    - SQL沙盒:
+        类型: sqlite
+        数据: https://res.pandateacher.com/R8GPO8V31673409273353.sqlite3
+    
+        代码片段:  |
           -- 检索唯一的 continent，并升序排序
-        代码文件名: 挑战6
-        案例: 练习挑战
+        默认选中表名: country 
 
 
 
